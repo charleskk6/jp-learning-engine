@@ -62,8 +62,9 @@
 
   function current() { return deck[index]; }
 
-  function buildDeck() {
-    deck = shuffle(pool());
+  // Deck defaults to gojūon order (あいうえお…); the 🔀 button shuffles.
+  function buildDeck(shuffled = false) {
+    deck = shuffled ? shuffle(pool()) : pool();
     index = 0;
   }
 
@@ -208,7 +209,7 @@
   el.speakBtn.addEventListener("click", speak);
   el.prevBtn.addEventListener("click", () => go(-1));
   el.nextBtn.addEventListener("click", () => go(1));
-  el.shuffleBtn.addEventListener("click", () => { buildDeck(); render(); });
+  el.shuffleBtn.addEventListener("click", () => { buildDeck(true); render(); });
   el.starModeBtn.addEventListener("click", toggleStarMode);
   el.clearStarsBtn.addEventListener("click", clearStars);
 
